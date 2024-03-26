@@ -1,3 +1,7 @@
+## .NET Runtime
+
+This log shipping tool is built using .NET 8 and requires either the **.NET Runtime 8.x.x** or the **.NET Desktop Runtime 8.x.x**.  [Download here](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+
 ## Recovery mode
 
 * Databases on source instance must be in **FULL** or **BULK LOGGED** recovery mode.
