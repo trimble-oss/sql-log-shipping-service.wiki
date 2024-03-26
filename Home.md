@@ -1,6 +1,6 @@
 *This log shipping service is for anyone that wants to setup log shipping in SQL Server.  Log shipping is just backup/restore and it's commonly used for disaster recovery purposes and for migrating to a new SQL instance.  This tool offers some advantages over native log shipping and it's particularly useful if you have a large number of databases or if you want to restore directly from Azure blob.*
 
-### 👉[Get started here](../wiki/Quick-Start)
+<h3> 👉[Get started here](../wiki/Quick-Start)</h3>
 *Get up and running with the log shipping service*
 
 ### 📃[Prerequisites](../wiki/Prerequisites)
