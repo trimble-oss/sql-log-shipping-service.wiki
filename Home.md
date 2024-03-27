@@ -28,7 +28,11 @@
 
 *How to monitor & troubleshoot - essential to ensure that everything will be working when you need it to*
 
-**🔗[Uninstall](../wiki/Uninstall)**
+**🚀[Upgrades](../wiki/Upgrades)**
+
+*Upgrade to the latest version of this tool*
+
+**❌[Uninstall](../wiki/Uninstall)**
 
 *Completely remove this log shipping tool*
 
