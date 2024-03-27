@@ -5,8 +5,6 @@ The log shipping service will look for log backups created after the last restor
 ```json
   "Config": {
     "OffsetMins": 0,
-    //..
-  }
 ```
 
 ### Header verification
@@ -16,6 +14,22 @@ Header verification is done by default using RESTORE HEADERONLY to validate the 
 ```json
   "Config": {
     "CheckHeaders": false,
-    //..
-  }
+```
+
+## Restore Delay
+
+Introduce a delay to the restore process to guarantee a set amount of time is available to recover from application/user errors.  This allows us to restore to a point in time before the error occurred without needing to start the restore from scratch.
+
+```json
+  "Config": {
+    "RestoreDelayMins": 60,
+```
+
+### STOPAT
+
+Use the StopAt configuration option to do a point in time restore to the specified time.
+
+```json
+  "Config": {
+    "StopAt": "2024-03-27 13:56:01",
 ```
