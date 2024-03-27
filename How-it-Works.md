@@ -1,4 +1,4 @@
-![Diagram](../../images/diagram.png)
+![diagram](https://github.com/trimble-oss/sql-log-shipping-service/assets/33157668/2a80a7fa-26d1-4050-9278-f87e4d8b9dd2)
 
 The service will [query](../blob/main/SQL/GetDatabases.sql) for all databases in a restoring or standby state on the **destination** server, excluding any databases with SIMPLE recovery model where log backups don't apply.  The date of the last backup restored is also retrieved. It will loop over each database in parallel. The degree of parallelism is configurable with the **MaxThreads** parameter.  
 
