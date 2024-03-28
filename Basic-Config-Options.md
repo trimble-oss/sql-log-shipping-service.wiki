@@ -5,7 +5,6 @@ A connection string for the server where you want the log files to be restored.
 ```json
   "Config": {
     "Destination": "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True",
-  }
 ```
 ⚠️*It's recommended to use Windows authentication as this is not encrypted.*
 
@@ -16,8 +15,6 @@ The path where your transaction log backups are located.  This should have a `{D
 ```json
   "Config": {
     "LogFilePath": "\\\\BACKUPSERVER\\Backups\\SERVERNAME\\{DatabaseName}\\LOG",
-    //..
-  }
 ```
 
 Restores are also supported from Azure blob containers. In this case you will need to specify **ContainerUrl** and **SASToken**.
@@ -26,9 +23,7 @@ Restores are also supported from Azure blob containers. In this case you will ne
   "Config": {
     "ContainerUrl": "https://your_storage_account.blob.core.windows.net/uour_container_name",
     "SASToken": "?sp=...",
-    "LogFilePath": "LOG/SERVERNAME/{DatabaseName}/",
-    //..
-  }
+    "LogFilePath": "LOG/SERVERNAME/{DatabaseName}/"
 ````
 
 🔐 *The SASToken value will be encrypted with the machine key when the service starts.*
