@@ -16,7 +16,7 @@ Header verification is done by default using RESTORE HEADERONLY to validate the 
     "CheckHeaders": false,
 ```
 
-## Restore Delay
+### Restore Delay
 
 Introduce a delay to the restore process to guarantee a set amount of time is available to recover from application/user errors.  This allows us to restore to a point in time before the error occurred without needing to start the restore from scratch.
 
