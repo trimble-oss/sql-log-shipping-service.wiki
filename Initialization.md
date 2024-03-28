@@ -11,8 +11,6 @@ The MSDB backup history on the source SQL instance can be used to initialize new
 ```json
   "Config": {
       "SourceConnectionString": "Data Source=PRIMARY1;Integrated Security=True;Encrypt=True;Trust Server Certificate=True",  
-      //...
-  }
 ```
 
 To be initialized, the database should be online with FULL or BULK LOGGED recovery model.  The database needs a FULL backup and the backup location must be accessible on the target server.  If you use Ola Hallengren's backup solution, the @ChangeBackupType parameter can be used to create a FULL backup for new databases when the LOG backup job runs.  
@@ -23,8 +21,7 @@ If you are backing up to a local path, it's possible to do a string find/replace
   "Config": {
       "SourceConnectionString": "Data Source=PRIMARY1;Integrated Security=True;Encrypt=True;Trust Server Certificate=True",  
       "MSDBPathFind": "B:\\Backup\\",
-      "MSDBPathReplace": "\\\\SERVERNAME\\Backup\\"
-  }
+      "MSDBPathReplace": "\\\\SERVERNAME\\Backup\\",
 ```     
 
 ### Disk 
@@ -35,8 +32,6 @@ To initialize from folder you also need to specify the folder locations for your
   "Config": {
     "FullFilePath": "\\\\BACKUPSERVER\\Backups\\SERVERNAME\\{DatabaseName}\\FULL",
     "DiffFilePath": "\\\\BACKUPSERVER\\Backups\\SERVERNAME\\{DatabaseName}\\DIFF",
-    //...
-  }
 ```
 
 In the example above, the service enumerates all the folders in the path `\\BACKUPSERVER\Backups\SERVERNAME\` (Taken from `\\BACKUPSERVER\Backups\SERVERNAME\{DatabaseName}\FULL`).  If processes each folder/database in parallel.  If the database doesn't exist it will restore the database from the last FULL/DIFF backup.
@@ -53,8 +48,6 @@ To initialize from azure blob you need to specify **FullFilePath** and **DiffFil
     "SASToken": "?sp=...",
     "FullFilePath": "FULL/SERVERNAME/{DatabaseName}/",
     "DiffFilePath": "DIFF/SERVERNAME/{DatabaseName}/",
-    //...
-  }
 ```
 
 If you backup to multiple files, files with the same modified date are treated as part of the same backup set.  This avoids having to parse the file name and allows for different file naming formats.
@@ -73,9 +66,7 @@ Log Shipping can be initialized from PARTIAL backups.  Partial backups are backu
     "FullFilePath": "\\\\BACKUPSERVER\\Backups\\SERVERNAME\\{DatabaseName}\\FULL",
     "DiffFilePath": "\\\\BACKUPSERVER\\Backups\\SERVERNAME\\{DatabaseName}\\DIFF",
     "ReadOnlyFilePath": "\\\\BACKUPSERVER\\Backups\\SERVERNAME\\{DatabaseName}\\READONLY",
-    "RecoverPartialBackupWithoutReadOnly": false
-    //...
-  }
+    "RecoverPartialBackupWithoutReadOnly": false,
 ```
 
 Note: If you are using PARTIAL backups, check sys.master_files for any files in the RECOVERY_PENDING state.  These files will need to be recovered.
@@ -103,9 +94,7 @@ If you need to adjust the file paths for the initial restore the **MoveDataFolde
       "MaxBackupAgeForInitialization": 30,
       "MoveDataFolder": "D:\\Data",
       "MoveLogFolder": "L:\\Log",
-      "MoveFileStreamFolder": "F:\\FileStream"
-      //..
-  }
+      "MoveFileStreamFolder": "F:\\FileStream",
 ```
 
 ### Include/Exclude Databases
@@ -116,15 +105,12 @@ Only log ship DB1, DB2, DB3 and DB4:
 
 ```json
   "Config": {
-      "IncludedDatabases": ["DB1", "DB2", "DB3", "DB4"]
-      //...
-  }
+      "IncludedDatabases": ["DB1", "DB2", "DB3", "DB4"],
 ```
 
 Log ship everything EXCEPT DB1, DB2, DB3 and DB4.
 
 ```json
   "Config": {
-      "ExcludedDatabases": ["DB1", "DB2", "DB3", "DB4"]
-      //...
-  }
+      "ExcludedDatabases": ["DB1", "DB2", "DB3", "DB4"],
+```
