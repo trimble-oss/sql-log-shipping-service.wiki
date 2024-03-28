@@ -9,9 +9,7 @@ If users are able to query the log shipped databases, their connections can prev
     "StandbyFileName": "D:\\Standby\\{DatabaseName}_Standby.BAK",
     "Hours": [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23],
     "KillUserConnections": true,
-    "KillUserConnectionsWithRollBackAfter": 60
-    //...
-  }
+    "KillUserConnectionsWithRollBackAfter": 60,
 ```
 
 ℹ️ Standby is only supported if the target instance is the same version as the source instance.
