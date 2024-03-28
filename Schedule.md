@@ -28,3 +28,12 @@ The log shipping service will look for log backups created after the last restor
 ```
 
 *Note: If the log files are too recent, the log shipping service with automatically try adjusting the date by 1hr then by 1 day.*  
+
+### Hours
+
+The Hours option can be used to exclude certain hours.  The example below excludes 9-16 so log shipping will be paused between 9:00 and 16:59.  This is useful if you are using the [Standby](../Standby) option and need the database to be available during certain times of the day.
+
+```json
+  "Config": {
+     "Hours": [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23],
+```
