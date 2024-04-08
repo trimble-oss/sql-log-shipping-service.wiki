@@ -2,6 +2,8 @@
 
 A connection string for the server where you want the log files to be restored.
 
+`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True"`
+
 ```json
   "Config": {
     "Destination": "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True",
@@ -12,12 +14,16 @@ A connection string for the server where you want the log files to be restored.
 
 The path where your transaction log backups are located.  This should have a `{DatabaseName}` token which will be replaced by the name of the database.  The service will run the [GetDatabases](../blob/main/SQL/GetDatabases.sql) query to get a list of databases that are in a restoring or standby state.  It will loop through each database looking for log backups that have occurred since the last restore.  The `{DatabaseName}` token is replaced with the name of the database been restored.
 
+`LogShippingService.exe --LogFilePath "\\BACKUPSERVER\Backups\\ERVERNAME\{DatabaseName}\LOG"`
+
 ```json
   "Config": {
     "LogFilePath": "\\\\BACKUPSERVER\\Backups\\SERVERNAME\\{DatabaseName}\\LOG",
 ```
 
 Restores are also supported from Azure blob containers. In this case you will need to specify **ContainerUrl** and **SASToken**.
+
+`LogShippingService.exe --ContainerUrl "https://your_storage_account.blob.core.windows.net/uour_container_name" --SASToken "?sp=..." --LogFilePath "LOG/SERVERNAME/{DatabaseName}/"`
 
 ```json
   "Config": {
@@ -26,4 +32,4 @@ Restores are also supported from Azure blob containers. In this case you will ne
     "LogFilePath": "LOG/SERVERNAME/{DatabaseName}/"
 ````
 
-🔐 *The SASToken value will be encrypted with the machine key when the service starts.*
+🔐 *The SASToken value will be encrypted with the machine key.  If you edit the config file directly, the encryption will be performed when the service starts.*

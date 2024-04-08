@@ -2,18 +2,23 @@
 * Extract the application binary files. 
 
     e.g. `C:\sql-log-shipping-service`
-* Create appsettings.json file by renaming one of the provided template files to appsettings.json.
-    * For UNC paths.  Use [appsettings.json.unc.example](https://raw.githubusercontent.com/trimble-oss/sql-log-shipping-service/main/appsettings.json.unc.example) as a starting point.
-    * For Azure blob (BACKUP TO URL).  Use [appsettings.json.unc.example](https://raw.githubusercontent.com/trimble-oss/sql-log-shipping-service/main/appsettings.json.azure.example) as a starting point.
-* Edit the *appsettings.json* config file.
+* Configure the service using commandline options.  
 
-    ***LogFilePath** & **Destination** need to be updated.  LogFilePath should use the `{DatabaseName}` token as a placeholder for the database name.  The Destination is the connection string for the target server in your log shipping configuration*.  For Azure Blob, the *ContainerUrl* and *SASToken* need to be updated.
+UNC Path example:
 
-    e.g. ` "LogFilePath": "\\\\BACKUPSERVER\\Backups\\SERVERNAME\\{DatabaseName}\\LOG",`
+`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "\\BACKUPSERVER\Backups\SERVERNAME\{DatabaseName}\LOG"`
 
-    or `"LogFilePath": "LOG/SERVERNAME/{DatabaseName}/",`
+*Note: A trailing backslash \ character would be treated as an escape character for the ".  A trailing forward slash is OK for Azure blob paths.*
 
-    :warning: ***For UNC paths, the backslash character needs to be encoded.  `\` becomes `\\`.  A double backslash `\\` becomes `\\\\`.***
+Azure blob example:
+
+`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "LOG/SERVERNAME/{DatabaseName}/" --SASToken "?sp=..."`
+
+Use `LogShippingService.exe --help` to see all the available options and review the associated documentation on this wiki.  You can omit any options you don't want to configure/update.
+
+⚠️*Options are CASE sensitive*
+
+*The configuration options are stored in the **appsettings.json** file.  You can also edit the json file directly to configure the service, but using the CLI is recommended.*  
 
 * Review the [initialization](../wiki/Initialization) section if you want this tool to restore your full/diff backups to initialize log shipping. This can also automatically add any new databases to your log shipping configuration.
 
