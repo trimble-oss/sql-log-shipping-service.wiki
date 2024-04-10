@@ -22,7 +22,9 @@ Use `LogShippingService.exe --help` to see all the available options and review 
 
 * Review the [initialization](../wiki/Initialization) section if you want this tool to restore your full/diff backups to initialize log shipping. This can also automatically add any new databases to your log shipping configuration.
 
-* Install as a service
+* Install as a service *(optional)*
+
+    *Note: If you execute LogShippingService.exe without any parameters it will run as a console application*
 
     To install as a service, use [sc create](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create) (Change the **binpath** as required.):
     Group Managed Service Account example:
