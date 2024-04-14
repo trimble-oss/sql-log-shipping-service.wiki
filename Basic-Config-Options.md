@@ -27,7 +27,7 @@ Restores are also supported from Azure blob containers. In this case you will ne
 
 ```json
   "Config": {
-    "ContainerUrl": "https://your_storage_account.blob.core.windows.net/uour_container_name",
+    "ContainerUrl": "https://your_storage_account.blob.core.windows.net/your_container_name",
     "SASToken": "?sp=...",
     "LogFilePath": "LOG/SERVERNAME/{DatabaseName}/"
 ````
