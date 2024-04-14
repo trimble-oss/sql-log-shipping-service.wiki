@@ -6,7 +6,7 @@
 
 UNC Path example:
 
-`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "\\BACKUPSERVER\Backups\SERVERNAME\{DatabaseName}\LOG"`
+`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "\\BACKUPSERVER\Backups\SERVERNAME\{DatabaseName}\LOG" --ContainerUrl "https://your_storage_account.blob.core.windows.net/uour_container_name"`
 
 *Note: A trailing backslash \ character would be treated as an escape character for the ".  A trailing forward slash is OK for Azure blob paths.*
 
