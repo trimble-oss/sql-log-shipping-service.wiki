@@ -6,13 +6,13 @@
 
 UNC Path example:
 
-`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "\\BACKUPSERVER\Backups\SERVERNAME\{DatabaseName}\LOG" --ContainerUrl "https://your_storage_account.blob.core.windows.net/uour_container_name"`
+`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "\\BACKUPSERVER\Backups\SERVERNAME\{DatabaseName}\LOG"`
 
 *Note: A trailing backslash \ character would be treated as an escape character for the ".  A trailing forward slash is OK for Azure blob paths.*
 
 Azure blob example:
 
-`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "LOG/SERVERNAME/{DatabaseName}/" --SASToken "?sp=..."`
+`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "LOG/SERVERNAME/{DatabaseName}/" --SASToken "?sp=..." --ContainerUrl "https://your_storage_account.blob.core.windows.net/uour_container_name"`
 
 Use `LogShippingService.exe --help` to see all the available options and review the associated documentation on this wiki.  You can omit any options you don't want to configure/update.
 
