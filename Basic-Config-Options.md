@@ -23,7 +23,7 @@ The path where your transaction log backups are located.  This should have a `{D
 
 Restores are also supported from Azure blob containers. In this case you will need to specify **ContainerUrl** and **SASToken**.
 
-`LogShippingService.exe --ContainerUrl "https://your_storage_account.blob.core.windows.net/uour_container_name" --SASToken "?sp=..." --LogFilePath "LOG/SERVERNAME/{DatabaseName}/"`
+`LogShippingService.exe --ContainerUrl "https://your_storage_account.blob.core.windows.net/your_container_name" --SASToken "?sp=..." --LogFilePath "LOG/SERVERNAME/{DatabaseName}/"`
 
 ```json
   "Config": {
