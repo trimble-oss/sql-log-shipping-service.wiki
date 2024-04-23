@@ -21,6 +21,8 @@ The path where your transaction log backups are located.  This should have a `{D
     "LogFilePath": "\\\\BACKUPSERVER\\Backups\\SERVERNAME\\{DatabaseName}\\LOG",
 ```
 
+#### Azure blob
+
 Restores are also supported from Azure blob containers. In this case you will need to specify **ContainerUrl** and **SASToken**.
 
 `LogShippingService.exe --ContainerUrl "https://your_storage_account.blob.core.windows.net/your_container_name" --SASToken "?sp=..." --LogFilePath "LOG/SERVERNAME/{DatabaseName}/"`
@@ -33,3 +35,10 @@ Restores are also supported from Azure blob containers. In this case you will ne
 ````
 
 🔐 *The SASToken value will be encrypted with the machine key.  If you edit the config file directly, the encryption will be performed when the service starts.*
+
+#### S3
+If you are on SQL Server 2022, S3 is also supported:
+
+`LogShippingService.exe --LogFilePath "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/LOG" --AccessKey "your_access_key" --SecretKey "your_secret_key"`
+
+🔐 *You can omit the Access/SecretKey if you are able to use instance profile for bucket access. The SecretKey value will be encrypted with the machine key.*

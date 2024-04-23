@@ -44,7 +44,7 @@ In the example above, the service enumerates all the folders in the path `\\BACK
 
 If you backup to multiple files, files with the same modified date are treated as part of the same backup set.  This avoids having to parse the file name and allows for different file naming formats.
 
-### URL
+### URL (Azure Blob)
 
 To initialize from azure blob you need to specify **FullFilePath** and **DiffFilePath** using `{DatabaseName}` token in place of the database name.  If **ContainerUrl** and **SASToken** are specified these paths will be treated as azure blob paths rather than unc paths.  
 
@@ -60,7 +60,41 @@ To initialize from azure blob you need to specify **FullFilePath** and **DiffFil
 
 If you backup to multiple files, files with the same modified date are treated as part of the same backup set.  This avoids having to parse the file name and allows for different file naming formats.
 
-⚠️ *Note: S3 isn't currently supported*
+Note: The destination server will need a credential creating similar to the credential you created on the source instance to allow the restore commands to work. e.g.
+
+```sql
+CREATE CREDENTIAL [https://<mystorageaccountname>.blob.core.windows.net/<mystorageaccountcontainername>] 
+   WITH IDENTITY = 'SHARED ACCESS SIGNATURE',  
+   SECRET = '<SAS_TOKEN>';  
+```
+
+### URL (S3)
+
+[Support for S3](https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/sql-server-backup-to-url-s3-compatible-object-storage?view=sql-server-ver16) was added in SQL Server 2022.  You need to specify **FullFilePath** and **DiffFilePath** using `{DatabaseName}` token in place of the database name.  The **AccessKey** and **SecretKey** can be specified if required, otherwise the instance profile will be used.
+
+`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/LOG" --FullFilePath "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/FULL" --DiffFilePath "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/DIFF" --AccessKey "your_access_key" --SecretKey "your_secret_key"`
+
+```json
+{
+  "Config": {
+    "AccessKey": "your_access_key",
+    "SecretKey": "encrypted:AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAmSz/fasJPUCxgbmw9iZQqwQAAAACAAAAAAAQZgAAAAEAACAAAABwzfvz4tymh60UJpj1Rn2UWXlT2//KPjFp58Dc6j2KUgAAAAAOgAAAAAIAACAAAAAYWCjmF8t1u6iWUzAPDRC4HNditBNUownRrvCXQOU+2hAAAAAPKk2OlNyiCJpmR2YeQs3tQAAAAJGulPAueUy8LMpis4gMIcgqkFC2wzh1of0+biuRoY+SRzXTHKczwb/M8TKpVOkhBWr2o9wo+zJPTHyWL+gxjxA=",
+    "Destination": "Data Source=LS2022Node2;UID=LS;PWD=LogShipping1;Trust Server Certificate=true",
+    "LogFilePath": "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/LOG",
+    "FullFilePath": "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/FULL",
+    "DiffFilePath": "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/DIFF",
+  }
+}
+```
+
+Note: The destination server will need a credential creating similar to the credential you created on the source instance to allow the restore commands to work. e.g.
+
+```sql
+CREATE CREDENTIAL [s3://<bucketname>.s3.<region>.amazonaws.com/backup]
+WITH    
+      IDENTITY    = 'S3 Access Key',
+      SECRET      = 'accesskey:secretkey';
+```
 
 ### Other initialization Options
 

@@ -10,7 +10,7 @@ The service will do a graceful shutdown allowing any in progress restore operati
 
 ### Can I use this with S3 buckets instead of Azure blob?
 
-This feature was introduced in SQL Server 2022.  The current version of this tool doesn't support RESTORE from URL with S3.    A workaround for this is to use a [File Gateway](https://aws.amazon.com/storagegateway/file/).
+Yes. This feature was added in version 1.5 of this tool.  Backup/Restore to S3 was introduced in SQL Server 2022. If you are on an older version of SQL Server, consider using a [File Gateway](https://aws.amazon.com/storagegateway/file/).
 
 ### How many databases can it support?
 

@@ -3,16 +3,25 @@
 
     e.g. `C:\sql-log-shipping-service`
 * Configure the service using commandline options.  
-
-UNC Path example:
+  
+### Examples:
+---
+#### UNC Path example:
 
 `LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "\\BACKUPSERVER\Backups\SERVERNAME\{DatabaseName}\LOG"`
 
 *Note: A trailing backslash \ character would be treated as an escape character for the ".  A trailing forward slash is OK for Azure blob paths.*
 
-Azure blob example:
+#### Azure blob example:
 
 `LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "LOG/SERVERNAME/{DatabaseName}/" --SASToken "?sp=..." --ContainerUrl "https://your_storage_account.blob.core.windows.net/your_container_name"`
+
+#### S3 Example:
+`LogShippingService.exe --Destination "Data Source=LOCALHOST;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" --LogFilePath "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/LOG" --FullFilePath "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/FULL" --DiffFilePath "s3://<bucket>.s3.<region>.amazonaws.com/BackupFolder/{DatabaseName}/DIFF" --AccessKey "your_access_key" --SecretKey "your_secret_key"`
+
+ℹ️ *AccessKey & SecretKey can be omitted to use instance profile.*
+
+---
 
 Use `LogShippingService.exe --help` to see all the available options and review the associated documentation on this wiki.  You can omit any options you don't want to configure/update.
 
