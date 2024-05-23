@@ -68,6 +68,8 @@ CREATE CREDENTIAL [https://<mystorageaccountname>.blob.core.windows.net/<mystora
    SECRET = '<SAS_TOKEN>';  
 ```
 
+🔐Note: The SASToken for the credential in SQL will need **Read, List, Write and Create** permissions (Write & Create are needed to read backup files for some reason).  The same token could be used for the service or you can use a more restricted token with Read & List.
+
 ### URL (S3)
 
 [Support for S3](https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/sql-server-backup-to-url-s3-compatible-object-storage?view=sql-server-ver16) was added in SQL Server 2022.  You need to specify **FullFilePath** and **DiffFilePath** using `{DatabaseName}` token in place of the database name.  The **AccessKey** and **SecretKey** can be specified if required, otherwise the instance profile will be used.
