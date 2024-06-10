@@ -23,3 +23,8 @@ Yes!  See the [Initialization](../wiki/Initialization) options.  If you are usin
 The tool will leave databases in a RESTORING or STANDBY state.  To recover your databases run `RESTORE [{DatabaseName}] WITH RECOVERY`.  This will bring your databases online and will prevent additional log restores.
 
 If you are migrating to a new SQL instance or performing a failover, you would typically take a tail log backup on the source SQL instance.  This takes the database offline and ensures no further transactions are possible.  This ensures you have all the data and allows you to restore logs back in the other direction.  The query provided in the **[Monitoring & Troubleshooting](../wiki/Monitoring-&-Troubleshooting)** section will print the `RESTORE [{DatabaseName}] WITH RECOVERY` command if the last log restored is a tail log backup.
+
+### What if my backups might be in multiple paths?  e.g. Depending on which node is primary in an availability group.
+
+A comma separated list of paths can be supplied to FullFilePath & DiffFilePath & LogFilePath. 
+
