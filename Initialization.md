@@ -68,7 +68,7 @@ CREATE CREDENTIAL [https://<mystorageaccountname>.blob.core.windows.net/<mystora
    SECRET = '<SAS_TOKEN>';  
 ```
 
-🔐Note: The SASToken for the credential in SQL will need **Read, List, Write and Create** permissions (Write & Create are needed to read backup files for some reason).  The same token could be used for the service or you can use a more restricted token with Read & List.
+🔐Note: The SASToken for the credential in SQL will need **Read, List, Write and Create** permissions (Write & Create are needed to read backup files for some reason).  *Blob* should be selected for Allowed services and *Object* for allowed resource types.  The same token could be used for the service or you can use a more restricted token with Read & List.
 
 ### URL (S3)
 
