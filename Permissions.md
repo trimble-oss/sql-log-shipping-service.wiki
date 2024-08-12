@@ -21,3 +21,34 @@ Additionally the service also requires:
 * File system permissions to list backup files (if using a unc path instead of azure blob)
 
 *The service account running SQL also requires access to read the backup files*
+
+## Azure Blob SASToken permissions
+
+A SASToken can be generated from the azure portal.  
+
+🔐 The SASToken for the credential in SQL will need **Read, List, Write and Create** permissions (Write & Create are needed to read backup files for some reason).  *Blob* should be selected for Allowed services and *Object* for allowed resource types. 
+
+![image](https://github.com/user-attachments/assets/c28e8642-3278-4882-8810-e71b1ff1f42f)
+
+Set an appropriate expiry date for the token.  If the token expires, log shipping will stop working.  Click the *Generate SAS and Connection string* button and copy the SASToken that starts with `sv=`
+
+A credential is required in SQL to be able to restore from Azure blob:
+
+```sql
+/*
+    If the credential already exists and you need to update the SASToken, drop and re-create it.  
+    e.g. 
+    DROP CREDENTIAL [https://<mystorageaccountname>.blob.core.windows.net/<mystorageaccountcontainername>] 
+*/
+CREATE CREDENTIAL [https://<mystorageaccountname>.blob.core.windows.net/<mystorageaccountcontainername>] 
+   WITH IDENTITY = 'SHARED ACCESS SIGNATURE',  
+   SECRET = '<SAS_TOKEN>';  
+```
+
+The SASToken is also required for the service to be able to enumerate the files from the blob container.  The same token could be used for the service or you can use a more restricted token with Read & List.
+
+The SASToken can be updated using:
+
+`LogShippingService.exe --SASToken "?sp=..." `
+
+🔐 *The SASToken value will be encrypted with the machine key.  If you edit the config file directly, the encryption will be performed when the service starts.*
