@@ -39,6 +39,7 @@ ORDER BY t.backup_finish_date;
 * *LogShippingService.exe* can also be run from the console for troubleshooting purposes.
 * [Check permissions](../wiki/Permissions)
 * Check the config file is valid json.  Ensure all `\` in paths are replaced with `\\`.  It's also easy to miss commas etc.
+* Blob container paths are case sensitive.  Ensure the correct case is used.
 
 ## Logging
 
