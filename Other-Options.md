@@ -88,4 +88,10 @@ By default the config file will be updated when any command options are specifie
 
 Note: If the config file already exists, the settings will be used unless overridden in the command options.
 
+### MaxThreads
+
+Max threads to use for log restores & database initialization (Each can use up to MaxThreads threads).  Default is 5.
+
+`LogShippingService --MaxThreads 5`
+
 
