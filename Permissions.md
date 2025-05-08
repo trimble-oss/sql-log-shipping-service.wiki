@@ -26,9 +26,9 @@ Additionally the service also requires:
 
 A SASToken can be generated from the azure portal.  
 
-🔐 The SASToken for the credential in SQL will need **Read, List, Write and Create** permissions (Write & Create are needed to read backup files for some reason).  *Blob* should be selected for Allowed services and *Object* for allowed resource types. 
+🔐 The SASToken for the credential in SQL will need **Read, List, Write and Create** permissions (Write & Create are needed to read backup files for some reason).  *Blob* should be selected for Allowed services and *Object* & *Container* for allowed resource types. *Container* can be removed for the SQL credential but is required for the app.
 
-![image](https://github.com/user-attachments/assets/c28e8642-3278-4882-8810-e71b1ff1f42f)
+![image](https://github.com/user-attachments/assets/05ad1891-e374-446f-a2d9-7e1ab7059281)
 
 Set an appropriate expiry date for the token.  If the token expires, log shipping will stop working.  Click the *Generate SAS and Connection string* button and copy the SASToken that starts with `sv=`
 
