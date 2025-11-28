@@ -23,7 +23,7 @@ Backups are not handled by this solution.  It's recommended to use [Ola Hallengr
 
 ## Service Account
 
-You need a Windows account with appropriate [permissions](../wiki/Permissions) to do log restores. The service account also requires the [*logon as a service*](../wiki/Permissions) right.  A group managed service account is a good option as it avoids the need to manage passwords.
+You need a Windows account with appropriate [permissions](../wiki/Permissions) to do log restores. The service account also requires the [*log on as a service*](../wiki/Permissions#log-on-as-a-service) right.  A group managed service account is a good option as it avoids the need to manage passwords.
 
 *You can use your own account initially for testing purposes but a dedicated service account is recommended.  You can also run the application as a console application without installing it as a service*
 
