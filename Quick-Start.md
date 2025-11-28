@@ -46,6 +46,8 @@ Use `LogShippingService.exe --help` to see all the available options and review 
 
     *You can omit obj and password to run as `LocalSystem`, but it's recommended to use a domain account for Windows authentication.*
 
+    ⚠️The user account must have [*log on as a service*](../wiki/Permissions#log-on-as-a-service) rights.
+
 * Start the service
 
     `net start LogShippingService`
