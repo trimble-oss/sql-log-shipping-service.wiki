@@ -63,6 +63,6 @@ Logon as a service rights are required to allow the service user account to run 
 * Navigate to `Local Computer Policy\ Computer Configuration \ Windows Settings \ Security Settings \ Local Policies \ User Rights Assignment`
 * Update `Log on as a service` to include the service user account.
 
-<img width="1181" height="1219" alt="image" src="https://github.com/user-attachments/assets/aed75810-79c3-47e3-8d5c-a417006c4e4d" />
+<img width="1074" height="921" alt="image" src="https://github.com/user-attachments/assets/dfe8ef79-860c-4270-9938-2f707fecc365" />
 
 
