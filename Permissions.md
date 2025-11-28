@@ -14,6 +14,8 @@ Invoke-DbaQuery -SqlInstance LOCALHOST -Query "GRANT VIEW SERVER STATE TO [DOMAI
 
 Additionally the service also requires: 
 
+* [Log on as a service](#log-on-as-a-service) rights
+
 * File system permissions to write to application folder *(For writing to Logs folder.)*
 
 ⚠️*Restrict access to the application folder for other user accounts*
@@ -52,3 +54,15 @@ The SASToken can be updated using:
 `LogShippingService.exe --SASToken "?sp=..." `
 
 🔐 *The SASToken value will be encrypted with the machine key.  If you edit the config file directly, the encryption will be performed when the service starts.*
+
+## Log on as a service
+
+Logon as a service rights are required to allow the service user account to run as a Windows service.  If the user doesn't have this right, the service will fail to start.  Built in accounts and managed service accounts should have this by default.  If you change the service account using services.msc it will assign the right to the new user account. To grant the right manually:
+
+* Start run.  gpedit.msc
+* Navigate to `Local Computer Policy\ Computer Configuration \ Windows Settings \ Security Settings \ Local Policies \ User Rights Assignment`
+* Update `Log on as a service` to include the service user account.
+
+<img width="1181" height="1219" alt="image" src="https://github.com/user-attachments/assets/aed75810-79c3-47e3-8d5c-a417006c4e4d" />
+
+
