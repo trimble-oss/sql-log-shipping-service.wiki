@@ -1,6 +1,8 @@
 ## .NET Runtime
 
-This log shipping tool is built using .NET 8 and requires either the **.NET Runtime 8.x.x** or the **.NET Desktop Runtime 8.x.x**.  [Download here](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+This log shipping tool is built using .NET 10 and requires either the **.NET Runtime 10.x.x** or the **.NET Desktop Runtime 10.x.x**.  [Download here](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+
+*Version 1 was built using .NET 8,  Version 2 and later use .NET 10*
 
 ## Recovery mode
 
@@ -21,7 +23,7 @@ Backups are not handled by this solution.  It's recommended to use [Ola Hallengr
 
 ## Service Account
 
-You need a Windows account with appropriate [permissions](../wiki/Permissions) to do log restores. A group managed service account is a good option as it avoids the need to manage passwords.
+You need a Windows account with appropriate [permissions](../wiki/Permissions) to do log restores. The service account also requires the [*logon as a service*](../wiki/Permissions) right.  A group managed service account is a good option as it avoids the need to manage passwords.
 
 *You can use your own account initially for testing purposes but a dedicated service account is recommended.  You can also run the application as a console application without installing it as a service*
 
