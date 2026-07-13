@@ -94,4 +94,52 @@ Max threads to use for log restores & database initialization (Each can use up t
 
 `LogShippingService --MaxThreads 5`
 
+### EnableReinitialization
+
+Automatically drops and re-initializes a log-shipped database when its log chain can no longer be continued.
+
+Normally log shipping applies an unbroken sequence of transaction log backups. Occasionally that chain is permanently broken at the **source**, so no further logs can ever be applied to the existing copy. This happens when:
+
+* The **source database is dropped and re-created** with the same name (a new database *incarnation* - the log backups have a newer `DatabaseCreationDate` and reset LSNs), or
+* The **log chain is otherwise reset** - for example the recovery model is switched to `SIMPLE` and back to `FULL` (the next log backup begins a new chain - `BeginsLogChain`).
+
+In both cases the log-shipped copy is stranded on the old chain. The only way to resume log shipping is to drop the copy and re-initialize it from a current full backup.
+
+When `EnableReinitialization` is **on**, the tool detects this condition and performs that recovery automatically. When it is **off** (the default), the tool instead logs a clear error explaining that manual intervention is required, and does **not** drop anything.
+
+> ⚠️ This option is **disabled by default** because recovery involves **dropping the destination database**. Only enable it once you are comfortable with that.
+
+#### To enable:
+
+`LogShippingService --EnableReinitialization true`
+
+#### To disable:
+
+`LogShippingService --EnableReinitialization false`
+
+The setting is saved to `appsettings.json`. Restart the service for the change to take effect. It applies to all log-shipped databases.
+
+#### What happens when enabled
+
+When a broken chain is detected the tool will:
+
+1. Confirm the destination database is in a **RESTORING** or **STANDBY** state. An `ONLINE` database is never dropped.
+2. Clear any open connections (for a database in standby mode), subject to the [KillUserConnections](KillUserConnections) setting.
+3. **Drop** the destination database.
+4. **Re-initialize** it from the latest full backup (and differential, if available), then resume applying log backups.
+
+Re-initialization uses the same source as normal initialization, so **it only runs when initialization is configured** (`FullFilePath`/`DiffFilePath`, or `SourceConnectionString`). If initialization is not configured, the database is **not** dropped and an error is logged instead.
+
+#### What happens when disabled (default)
+
+No database is dropped. The tool logs an error describing which database is affected and why the chain cannot continue. To recover manually, drop the log-shipped database and let the tool re-initialize it (or restore it yourself from a current backup).
+
+#### Detection details
+
+A log backup is treated as breaking the chain only when it genuinely belongs to a newer point than the last log restored - the tool compares the backup's `BackupFinishDate` against the last restored log, and requires either a newer `DatabaseCreationDate` (source re-created) or a new log chain (`BeginsLogChain`) that cannot be bridged. This guards against acting on a stale or out-of-order backup file. A database whose log chain is intact continues to log ship normally and is never re-initialized.
+
+#### Audit log
+
+Re-initialization events - both *"was re-initialized"* and *"requires manual re-initialization"* - are written to a dedicated log at `Logs/reinitialization-*.txt`, in addition to the main log, so this rare but significant activity is easy to find and audit.
+
 
